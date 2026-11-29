@@ -1,0 +1,689 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Zé do Mate</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800;1,900&display=swap">
+<style>
+/* Layout: seções em faixas roxas e laranjas como na apresentação, títulos em Montserrat Black Italic, etiquetas inclinadas (stickers), fotos em polaroid e orçamento em cartão claro */
+:root{
+  color-scheme:light;
+  --violet-deep:#3A0A7A; --violet:#5B0FA8; --violet-light:#8B2BE2;
+  --orange:#FF6A13; --orange-light:#FFA23A; --sun:#FFD36B;
+  --paper:#FFF6EA; --ink:#2A0B4F; --muted:#6A5585; --line:#E8D9F5;
+  --font:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --grad-violet:radial-gradient(120% 90% at 85% 0%,var(--violet-light) 0%,var(--violet) 45%,var(--violet-deep) 100%);
+  --grad-orange:linear-gradient(135deg,var(--orange) 0%,var(--orange-light) 100%);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--violet-deep);color:#fff;font-family:var(--font);font-size:16px;line-height:1.6;
+  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font);margin:0;line-height:1.05;text-wrap:balance}
+p{margin:0}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1120px;margin-inline:auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.grain{position:relative}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+.grain>*{position:relative;z-index:1}
+
+/* títulos de marca */
+.title{font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.01em}
+.sticker{display:inline-block;font-weight:800;font-style:italic;padding:.3em .7em;border-radius:.4em;transform:rotate(-2deg);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.sticker.o{background:var(--orange);color:#fff}
+.sticker.w{background:#fff;color:var(--violet)}
+.sticker.v{background:var(--violet);color:#fff;border:3px solid #fff}
+.label{display:inline-block;background:var(--orange);color:#fff;font-weight:800;font-size:.8rem;padding:.25em .7em;border-radius:.4em}
+
+/* topo */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(58,10,122,.94);backdrop-filter:blur(8px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--violet-deep);z-index:50}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px}
+.top img{height:46px;width:auto}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{text-decoration:none;font-weight:700;font-size:.88rem;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.nav a:hover{background:rgba(255,255,255,.14)}
+.nav .cta{background:var(--orange);font-weight:800}
+@media(max-width:760px){.nav a:not(.cta){display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 .98rem var(--font);padding:14px 24px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;min-height:48px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.btn.o{background:var(--orange);color:#fff;box-shadow:0 6px 0 #B84300}
+.btn.w{background:#fff;color:var(--violet)}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.btn.wa{background:#1FA855;color:#fff}
+.btn.sm{padding:10px 18px;min-height:42px;font-size:.9rem}
+
+/* hero */
+.hero{background:var(--grad-violet);padding-block:44px 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+.hero .logo{width:min(380px,80%);margin-bottom:22px;filter:drop-shadow(0 8px 0 rgba(0,0,0,.18))}
+.hero h1{font-size:clamp(2rem,5.2vw,3.6rem)}
+.hero h1 span{display:block}
+.hero .lead{margin-top:18px;max-width:40ch;font-weight:600;font-size:1.08rem}
+.hero .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.hero-photos{position:relative;min-height:560px}
+.polaroid{background:#fff;padding:10px 10px 34px;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.4);position:absolute;color:var(--ink);width:50%}
+.polaroid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px}
+.polaroid.a{left:0;top:30px;transform:rotate(-5deg)}
+.polaroid.b{right:0;top:0;transform:rotate(4deg);z-index:2}
+.polaroid.c{left:14%;bottom:-10px;transform:rotate(-1.5deg);width:76%;z-index:3}
+.polaroid.c img{aspect-ratio:3/2}
+.sticker.medina{position:absolute;left:4px;top:-8px;z-index:5;font-size:.8rem;max-width:62%;line-height:1.2}
+.polaroid small{position:absolute;left:12px;right:12px;bottom:8px;font-weight:700;font-size:.72rem;text-align:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero-photos{min-height:540px;max-width:460px;margin-inline:auto;width:100%;margin-bottom:24px}}
+.strip{background:var(--orange);color:#fff;overflow:hidden;white-space:nowrap;padding-block:10px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.04em}
+.strip div{display:inline-block;animation:slide 28s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding-block:72px}
+h2.title{font-size:clamp(1.8rem,4.4vw,3rem)}
+.sub{margin-top:14px;max-width:58ch;font-weight:500;opacity:.92}
+
+/* quem somos */
+.about{background:var(--grad-violet)}
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:center}
+.about .shot{position:relative}
+.about .shot img{border-radius:22px;width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 40%;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.about .shot .sticker{position:absolute;right:-6px;bottom:22px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media(max-width:820px){.about .wrap{grid-template-columns:1fr}}
+
+/* valores */
+.values{background:var(--grad-orange);color:var(--ink)}
+.values .title{color:var(--violet)}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.val{background:#fff;border-radius:22px;padding:22px;min-width:0;box-shadow:0 10px 0 rgba(58,10,122,.18)}
+.val h3{font-size:1.05rem;color:var(--violet);font-style:italic;font-weight:900;text-transform:uppercase}
+.val p{margin-top:8px;font-size:.92rem;color:var(--muted);font-weight:500}
+.val:nth-child(even){transform:rotate(1deg)}
+.val:nth-child(odd){transform:rotate(-1deg)}
+@media(max-width:900px){.vgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.vgrid{grid-template-columns:1fr}.val{transform:none!important}}
+
+/* como funciona */
+.how{background:var(--grad-violet)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.step{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);border-radius:22px;padding:22px;min-width:0}
+.step .n{width:46px;height:46px;border-radius:50%;background:var(--orange);font:900 italic 1.4rem var(--font);display:grid;place-items:center;margin-bottom:12px}
+.step h3{font-size:1.08rem;font-weight:800}
+.step p{margin-top:6px;font-size:.92rem;opacity:.9}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* formatos */
+.formats{background:var(--paper);color:var(--ink)}
+.formats .title{color:var(--violet)}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.fmt{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 12px 30px rgba(58,10,122,.14);display:flex;flex-direction:column;min-width:0}
+.fmt img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.fmt div{padding:16px 18px 20px}
+.fmt h3{font-size:1.1rem;font-weight:900;font-style:italic;color:var(--violet);text-transform:uppercase}
+.fmt p{margin-top:6px;font-size:.9rem;color:var(--muted);font-weight:500}
+@media(max-width:980px){.fgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.fgrid{grid-template-columns:1fr}}
+
+/* vídeo e galeria */
+.show{background:var(--grad-violet)}
+.show .wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:36px;align-items:center}
+.phone{border-radius:28px;overflow:hidden;border:6px solid #fff;box-shadow:0 20px 50px rgba(0,0,0,.45);max-width:300px;margin-inline:auto;background:#000;transform:rotate(-2deg)}
+.phone video{width:100%;aspect-ratio:9/16;object-fit:cover}
+.mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.mosaic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+@media(max-width:820px){.show .wrap{grid-template-columns:1fr}}
+
+/* eventos, vídeos e sócios */
+.events{background:var(--paper);color:var(--ink)}
+.events .title{color:var(--violet)}
+.events .sub{color:var(--muted)}
+.egrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.ev{background:#fff;padding:10px 10px 14px;border-radius:8px;box-shadow:0 14px 34px rgba(58,10,122,.18);min-width:0}
+.ev img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.ev p{margin-top:10px;font-weight:800;font-size:.9rem;color:var(--violet);text-align:center}
+.ev:nth-child(1){transform:rotate(-1.5deg)}.ev:nth-child(2){transform:rotate(1deg)}.ev:nth-child(3){transform:rotate(-.8deg)}
+@media(max-width:780px){.egrid{grid-template-columns:1fr;max-width:420px;margin-inline:auto}.ev{transform:none!important}}
+.action{background:var(--grad-violet)}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px;margin-top:34px;justify-items:center}
+.spons{background:var(--grad-orange);color:var(--ink)}
+.spons .title{color:var(--violet)}
+.spons .sub{color:var(--ink)}
+.voices{background:var(--paper);color:var(--ink)}
+.voices .title{color:var(--violet)}
+.voices .sub{color:var(--muted)}
+.voices .phone{border-color:var(--violet)}
+.vid{max-width:320px;width:100%;min-width:0}
+.vid .phone{max-width:none;transform:none}
+.vid p{margin-top:14px;font-weight:700;font-size:.95rem;text-align:center}
+@media(max-width:700px){.vids{grid-template-columns:1fr}}
+.team{background:var(--grad-orange);color:var(--ink)}
+.team .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center}
+.team .title{color:var(--violet)}
+.team img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:22px;box-shadow:0 20px 50px rgba(58,10,122,.4);transform:rotate(-2deg)}
+.team .sub{color:var(--ink)}
+@media(max-width:820px){.team .wrap{grid-template-columns:1fr}.team img{max-width:420px;margin-inline:auto}}
+
+/* cardápio e preços */
+.menu{background:var(--paper);color:var(--ink)}
+.menu .title{color:var(--violet)}
+.menu .sub{color:var(--muted)}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px;align-items:start}
+.mcol{background:#fff;border-radius:22px;padding:20px;box-shadow:0 10px 0 rgba(58,10,122,.12);min-width:0}
+.mcol .k{font-size:.75rem;font-weight:800;color:var(--muted)}
+.mcol h3{font-size:1.15rem;font-weight:900;font-style:italic;text-transform:uppercase;color:var(--violet);margin:2px 0 8px}
+.mcol small{display:block;color:var(--muted);font-weight:600;margin-bottom:8px}
+.mcol ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.92rem;font-weight:600}
+.mcol li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:5px}
+.mcol li b{color:var(--orange);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:980px){.mgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.mgrid{grid-template-columns:1fr}}
+.incl{margin-top:22px;background:var(--violet);color:#fff;border-radius:22px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.incl b{font-weight:900;font-style:italic;text-transform:uppercase}
+.incl span{font-weight:600;font-size:.95rem}
+.fine{margin-top:14px;font-size:.85rem;color:var(--muted);font-weight:500}
+
+/* bares e arenas */
+.bars{background:var(--grad-orange);color:var(--ink)}
+.bars .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.bars .title{color:var(--violet)}
+.bars ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.bars li{background:#fff;border-radius:16px;padding:14px 18px;font-weight:600;font-size:.95rem}
+.bars li b{color:var(--violet);font-weight:800}
+.bars .shot img{border-radius:22px;width:100%;aspect-ratio:4/4.4;object-fit:cover;box-shadow:0 20px 50px rgba(58,10,122,.4);transform:rotate(2deg)}
+@media(max-width:820px){.bars .wrap{grid-template-columns:1fr}}
+
+/* orçamento */
+.quote{background:var(--grad-violet)}
+.q-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;margin-top:34px;align-items:start}
+@media(max-width:900px){.q-grid{grid-template-columns:1fr}}
+.panel{background:var(--paper);color:var(--ink);border-radius:26px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.35);min-width:0}
+.seg{display:flex;gap:6px;background:#fff;border:2px solid var(--line);padding:5px;border-radius:999px;margin-bottom:20px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:800 .92rem var(--font);padding:10px 8px;border-radius:999px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--violet);color:#fff}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f .full{grid-column:1/-1}
+@media(max-width:520px){.f{grid-template-columns:1fr}}
+label,.lbl{display:block;font-weight:800;font-size:.82rem;margin-bottom:6px;color:var(--violet)}
+input[type=text],input[type=tel],input[type=email],input[type=number],input[type=date],select,textarea{width:100%;font:600 1rem var(--font);color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:46px}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--orange);outline:none}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%;margin:0}
+.opt span{display:inline-block;padding:10px 16px;border-radius:999px;border:2px solid var(--line);font-weight:700;font-size:.9rem;background:#fff;color:var(--ink)}
+.opt input:checked + span{background:var(--orange);border-color:var(--orange);color:#fff}
+.opt input:focus-visible + span{outline:3px solid var(--violet);outline-offset:2px}
+.hide{display:none!important}
+.sum{position:sticky;top:calc(env(safe-area-inset-top,0px) + 74px)}
+@media(max-width:900px){.sum{position:static}}
+.sum h3{font-size:1.35rem;font-weight:900;font-style:italic;text-transform:uppercase;color:var(--violet)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.big div{background:#fff;border-radius:18px;padding:14px;text-align:center}
+.big b{display:block;font:900 italic 2rem var(--font);color:var(--orange);font-variant-numeric:tabular-nums}
+.big small{font-weight:700;color:var(--muted)}
+.lines{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.9rem}
+.lines li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #D9C7EC;padding-bottom:6px}
+.lines li span:first-child{color:var(--muted);font-weight:600}
+.lines li span:last-child{font-weight:800;text-align:right}
+.est{margin-top:14px;background:var(--violet);color:#fff;border-radius:16px;padding:14px 16px}
+.est b{font:900 italic 1.6rem var(--font);display:block;font-variant-numeric:tabular-nums}
+.est small{opacity:.85;font-weight:500;display:block;margin-top:4px;font-size:.78rem}
+.promo{margin-top:12px;background:var(--sun);color:var(--violet-deep);border-radius:14px;padding:10px 14px;font-weight:800;font-size:.85rem}
+.actions{display:grid;gap:10px;margin-top:16px}
+.toast{margin-top:10px;font-weight:700;color:var(--violet);min-height:1.4em;font-size:.9rem}
+.hist{margin-top:28px}
+.hist h3{font-size:1.1rem;margin-bottom:10px}
+.hist ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hist li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff;color:var(--ink);border-radius:16px;padding:10px 14px;font-size:.88rem;flex-wrap:wrap;font-weight:600}
+.hist li button{border:0;background:var(--paper);color:var(--violet);font-weight:800;border-radius:999px;padding:6px 12px;cursor:pointer}
+
+/* faq */
+.faq{background:var(--paper);color:var(--ink)}
+.faq .title{color:var(--violet)}
+details{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 20px;margin-top:12px}
+summary{font-weight:800;cursor:pointer;color:var(--violet)}
+details p{color:var(--muted);margin-top:8px;font-weight:500}
+
+footer{background:var(--violet-deep);padding-block:44px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:center}
+footer img{height:64px;width:auto}
+footer p{font-weight:600;font-size:.92rem;opacity:.9}
+footer a{font-weight:800}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.strip div{animation:none}.btn:hover{transform:none}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#topo" aria-label="Zé do Mate"><img src="img/logo.png" alt="Zé do Mate" width="108" height="46"></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#quem">Quem somos</a>
+      <a href="#formatos">Formatos</a>
+      <a href="#precos">Cardápio</a>
+      <a href="#bares">Bares e arenas</a>
+      <a class="cta" href="#orcamento">Pedir orçamento</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+<div class="hero grain">
+  <div class="wrap">
+    <div>
+      <img class="logo" src="img/logo.png" alt="Zé do Mate" width="380" height="161">
+      <h1 class="title"><span class="sticker o" style="font-size:.5em">Chega de esperar, bora</span><span style="margin-top:14px">experimentar o</span><span>autêntico</span></h1>
+      <p class="lead">Chá mate gelado, 100% natural, feito à mão e servido na torneira do galão, como nas areias do Rio. Agora no seu evento em São Paulo.</p>
+      <div class="btns">
+        <a class="btn o" href="#orcamento">Montar meu orçamento</a>
+        <a class="btn line" href="#formatos">Ver os formatos</a>
+      </div>
+    </div>
+    <div class="hero-photos" aria-hidden="false">
+      <div class="polaroid a"><img src="img/medina-servindo.jpg" alt="Mate sendo servido do galão de inox em copo do Zé do Mate" loading="eager"><small>Aniversário do Gabriel Medina</small></div>
+      <div class="polaroid b"><img src="img/medina-bartender.jpg" alt="Bartender sorrindo ao lado do stand laranja do Zé do Mate" loading="eager"><small>Aniversário do Gabriel Medina</small></div>
+      <div class="polaroid c"><img src="img/medina-stand.jpg" alt="Stand do Zé do Mate com bartender, galões e garrafas à noite" loading="eager"><small>Aniversário do Gabriel Medina</small></div>
+      <span class="sticker o medina">Fizemos o aniversário do Gabriel Medina, o surfista</span>
+    </div>
+  </div>
+  <div class="strip" aria-hidden="true"><div>Zé do Mate · Mate gelado carioca em SP · Feito para saciar sua sede · Zé do Mate · Mate gelado carioca em SP · Feito para saciar sua sede · Zé do Mate · Mate gelado carioca em SP · Feito para saciar sua sede · Zé do Mate · Mate gelado carioca em SP · Feito para saciar sua sede ·</div></div>
+</div>
+
+<section class="about grain" id="quem">
+  <div class="wrap">
+    <div class="shot">
+      <img src="img/drinks-praia.jpg" alt="Dois copos de mate gelado com limão na areia">
+      <span class="sticker o" style="font-size:1rem">100% natural</span>
+    </div>
+    <div>
+      <span class="label">Olá!</span>
+      <h2 class="title" style="margin-top:14px">Uma família de São Paulo apaixonada por chá mate gelado</h2>
+      <p class="sub">Decidimos que vocês também precisavam provar essa delícia. Com uma receita especial e 100% natural, preparamos tudo manualmente, seguindo os melhores processos, do cozimento até a hora de servir.</p>
+      <div class="facts">
+        <span class="sticker w" style="font-size:.85rem">Receita especial</span>
+        <span class="sticker o" style="font-size:.85rem">Feito à mão</span>
+        <span class="sticker w" style="font-size:.85rem">Copos biodegradáveis</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values grain">
+  <div class="wrap">
+    <h2 class="title">Nossos valores</h2>
+    <div class="vgrid">
+      <div class="val"><h3>Autenticidade</h3><p>Compromisso com a qualidade e a origem genuína da erva-mate.</p></div>
+      <div class="val"><h3>Vitalidade</h3><p>Levar a energia revigorante do chá mate para a vida diária.</p></div>
+      <div class="val"><h3>Comunidade</h3><p>Construir uma comunidade em torno do chá mate, incentivando a partilha e a conexão.</p></div>
+      <div class="val"><h3>Sustentabilidade</h3><p>Práticas e embalagens sustentáveis. Nossos copos são feitos com materiais biodegradáveis.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="how grain">
+  <div class="wrap">
+    <span class="sticker w" style="font-size:.9rem">Como funciona</span>
+    <h2 class="title" style="margin-top:14px">Do pedido ao copo gelado em 4 passos</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Conte do seu evento</h3><p>Data, local, convidados e duração. Leva dois minutos no formulário abaixo.</p></div>
+      <div class="step"><div class="n">2</div><h3>Receba a proposta</h3><p>Devolvemos com o que está incluso, os extras opcionais e o valor total.</p></div>
+      <div class="step"><div class="n">3</div><h3>Aprove e feche</h3><p>Contrato simples, pagamento em parcelas e nota fiscal.</p></div>
+      <div class="step"><div class="n">4</div><h3>Curta o mate</h3><p>Chegamos com galões, stand, coordenadores e copos. Você só aproveita.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="formats" id="formatos">
+  <div class="wrap">
+    <h2 class="title">Monte do seu jeito</h2>
+    <p class="sub" style="color:var(--muted)">Todos os formatos incluem coordenadores qualificados, stand personalizado e transporte. Dá para combinar mais de um.</p>
+    <div class="fgrid">
+      <div class="fmt"><img src="img/balcao.jpg" alt="Stand premium Zé do Mate com balcão laranja e roxo" loading="lazy"><div><h3>Stand premium</h3><p>Balcão decorado no clima de praia, com a identidade completa do Zé.</p></div></div>
+      <div class="fmt"><img src="img/carrinho-guarda-sol.jpg" alt="Stand básico com carrinho, guarda-sol e galões azuis" loading="lazy"><div><h3>Stand básico</h3><p>Carrinho com guarda-sol e mesa de apoio. Simples e funcional.</p></div></div>
+      <div class="fmt"><img src="img/mochilas-boom.jpg" alt="BOOM: bartenders com mochilas térmicas circulando no evento" loading="lazy"><div><h3>BOOM mochila</h3><p>Bartenders circulando com mochila térmica no horário ou intervalo que você escolher.</p></div></div>
+      <div class="fmt"><img src="img/servindo-galao.jpg" alt="Mate servido direto do galão de inox" loading="lazy"><div><h3>BOOM galões</h3><p>Galões de inox em ponto fixo, com mate gelado saindo da torneira.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="show grain">
+  <div class="wrap">
+    <div class="phone"><video src="img/video.mp4" poster="img/video-poster.jpg" playsinline controls preload="metadata" aria-label="Bastidores da operação do Zé do Mate"></video></div>
+    <div>
+      <span class="sticker o" style="font-size:.9rem">Conheça nosso trabalho</span>
+      <h2 class="title" style="margin-top:14px">Feito para saciar sua sede</h2>
+      <p class="sub">Dos bastidores ao balcão, a operação do Zé do Mate cuida de cada detalhe: gelo, galão, copo e atendimento.</p>
+      <div class="mosaic">
+        <img src="img/copos-placas.jpg" alt="Copos vermelhos empilhados com placa Areia nos pés, mate na mão" loading="lazy">
+        <img src="img/copos-laranja.jpg" alt="Pilha de copos laranja com o logo do Zé" loading="lazy">
+        <img src="img/equipe-galpao.jpg" alt="Equipe a caminho da montagem com camisetas do Zé" loading="lazy" style="object-position:50% 60%">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="events" id="eventos">
+  <div class="wrap">
+    <span class="sticker o" style="font-size:.9rem">Já passamos por aqui</span>
+    <h2 class="title" style="margin-top:14px">Eventos que o Zé do Mate já atendeu</h2>
+    <p class="sub">De formatura a praia, de pré-evento a aniversário. Onde tem gente reunida, o mate gelado cabe.</p>
+    <div class="egrid">
+      <figure class="ev" style="margin:0"><img src="img/gordox-maresias.jpg" alt="Equipe do Zé do Mate com bucket hats roxos e galões de inox ao lado do YouTuber Gordox, em Maresias" loading="lazy"><p>Com o YouTuber Gordox, em Maresias</p></figure>
+      <figure class="ev" style="margin:0"><img src="img/espm-2024.jpg" alt="Stand laranja do Zé do Mate com três atendentes na formatura da ESPM" loading="lazy"><p>Formatura ESPM 2024</p></figure>
+      <figure class="ev" style="margin:0"><img src="img/servindo-copo.jpg" alt="Mate sendo servido da torneira do galão de inox em copo laranja do Zé do Mate" loading="lazy" style="object-position:30% 50%"><p>Servindo um Zé do Mate</p></figure>
+    </div>
+  </div>
+</section>
+
+<section class="spons grain" id="patrocinio">
+  <div class="wrap">
+    <span class="sticker v" style="font-size:.9rem">Patrocínio</span>
+    <h2 class="title" style="margin-top:14px">Zé do Mate na arena de futevôlei</h2>
+    <p class="sub">Patrocinamos um campeonato de beach arena de futevôlei. Tem marca na camisa dos atletas e galão gelado esperando a galera se servir.</p>
+    <div class="egrid">
+      <figure class="ev" style="margin:0"><img src="img/futvolei-acao.jpg" alt="Atletas de camisa rosa posando na quadra de areia do campeonato de beach arena de futevôlei" loading="lazy"><p>Ação do Zé do Mate no campeonato</p></figure>
+      <figure class="ev" style="margin:0"><img src="img/futvolei-camisa.jpg" alt="Costas da camisa de patrocinadores com a marca Zé do Mate entre as logos" loading="lazy" style="object-position:50% 70%"><p>Camisa de patrocinador com a marca Zé do Mate</p></figure>
+      <figure class="ev" style="margin:0"><img src="img/futvolei-galoes.jpg" alt="Galões de inox do Zé do Mate sobre o balcão laranja, na arena, com copos ao lado" loading="lazy"><p>Galões na arena, esperando a galera se servir</p></figure>
+    </div>
+  </div>
+</section>
+
+<section class="action grain">
+  <div class="wrap">
+    <span class="sticker w" style="font-size:.9rem">Veja em ação</span>
+    <h2 class="title" style="margin-top:14px">Como a gente trabalha</h2>
+    <p class="sub">Toque no vídeo para assistir com o som.</p>
+    <div class="vids">
+      <div class="vid"><div class="phone"><video src="img/boom-pista.mp4" poster="img/boom-pista-poster.jpg" playsinline controls preload="metadata" aria-label="BOOM na pista com galão de inox em pré-evento"></video></div><p>BOOM na pista com galão de inox, em pré-evento</p></div>
+      <div class="vid"><div class="phone"><video src="img/casper-2025.mp4" poster="img/casper-2025-poster.jpg" playsinline controls preload="metadata" aria-label="Explicando o Zé do Mate e montando a formatura da Casper 2025"></video></div><p>Explicando o Zé do Mate e montando a formatura da Casper 2025</p></div>
+      <div class="vid"><div class="phone"><video src="img/dagema-2025.mp4" poster="img/dagema-2025-poster.jpg" playsinline controls preload="metadata" aria-label="Festa Dagema 2025 com copos do Zé do Mate"></video></div><p>Festa Dagema 2025</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="voices" id="depoimentos">
+  <div class="wrap">
+    <span class="sticker o" style="font-size:.9rem">Quem provou</span>
+    <h2 class="title" style="margin-top:14px">Depoimento e entrevista</h2>
+    <p class="sub">Toque no vídeo para ouvir o que o pessoal disse do Zé do Mate.</p>
+    <div class="vids">
+      <div class="vid"><div class="phone"><video src="img/depoimento.mp4" poster="img/depoimento-poster.jpg" playsinline controls preload="metadata" aria-label="Depoimento sobre o Zé do Mate"></video></div><p>Depoimento</p></div>
+      <div class="vid"><div class="phone"><video src="img/entrevista.mp4" poster="img/entrevista-poster.jpg" playsinline controls preload="metadata" aria-label="Entrevista sobre o Zé do Mate em evento"></video></div><p>Entrevista no evento</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="team grain">
+  <div class="wrap">
+    <img src="img/socios.jpg" alt="Equipe e sócios do Zé do Mate sorrindo juntos atrás do stand, de camiseta branca com o logo" loading="lazy">
+    <div>
+      <span class="sticker v" style="font-size:.9rem">Quem faz acontecer</span>
+      <h2 class="title" style="margin-top:14px">Os sócios do Zé do Mate</h2>
+      <p class="sub">A equipe por trás do mate gelado, com a missão de levar o gostinho da praia para o seu evento.</p>
+      <div style="margin-top:22px"><a class="btn o" href="#orcamento">Falar com a gente</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="precos">
+  <div class="wrap">
+    <h2 class="title">Cardápio e valores de referência</h2>
+    <p class="sub">Escolha a base, o suco e, se quiser, os alcoólicos e adicionais. A proposta final com todos os custos vem depois do seu pedido.</p>
+    <div class="mgrid">
+      <div class="mcol"><span class="k">1º passo</span><h3>Base</h3><small>Mínimo de 10 L</small><ul><li>Chá mate zero açúcar <b>R$ 40/L</b></li><li>Chá mate com açúcar <b>R$ 45/L</b></li></ul></div>
+      <div class="mcol"><span class="k">2º passo</span><h3>Suco</h3><small>Mínimo de 10 L</small><ul><li>Limão <b>R$ 20/L</b></li><li>Maracujá <b>R$ 22/L</b></li><li>Abacaxi <b>R$ 25/L</b></li></ul></div>
+      <div class="mcol"><span class="k">3º passo</span><h3>Alcoólicos</h3><small>Opcional</small><ul><li>Gin <b>R$ 40/garrafa</b></li><li>Vodka <b>R$ 40/garrafa</b></li><li>Whiskey <b>R$ 120/garrafa</b></li><li>Tequila <b>R$ 90/garrafa</b></li><li>Rum <b>R$ 30/garrafa</b></li></ul></div>
+      <div class="mcol"><span class="k">4º final</span><h3>Adicionais</h3><small>Opcional</small><ul><li>Gelo <b>R$ 20/saco</b></li><li>Hortelã <b>R$ 20/saco</b></li><li>Chantilly <b>R$ 40/garrafa</b></li></ul></div>
+    </div>
+    <div class="incl"><b>O que está incluso?</b><span>2 coordenadores qualificados pelo atendimento e supervisão</span><span>Stand personalizado Zé do Mate</span><span>Transporte</span></div>
+    <p class="fine">Valores de referência por litro ou unidade. A proposta final soma operação, stand e transporte e pode variar conforme data e local.</p>
+  </div>
+</section>
+
+<section class="bars grain" id="bares">
+  <div class="wrap">
+    <div>
+      <span class="sticker v" style="font-size:.9rem">Para bares e arenas</span>
+      <h2 class="title" style="margin-top:14px">Mate no seu cardápio, sem dor de cabeça</h2>
+      <ul>
+        <li><b>Entrega quinzenal</b> de chá mate e suco de limão em galões de inox.</li>
+        <li><b>Galões sem aluguel</b> com 20 L de cada por quinzena. Abaixo disso, há aluguel mensal por galão.</li>
+        <li><b>Pedido a partir de 10 L</b> de cada, com litros extras nos picos de movimento.</li>
+        <li><b>Parceiro da RIPLAY</b>, incluindo a unidade da Aclimação.</li>
+      </ul>
+      <div style="margin-top:22px"><a class="btn o" href="#orcamento" data-pick="bar">Quero no meu cardápio</a></div>
+    </div>
+    <div class="shot"><img src="img/copo-vermelho.jpg" alt="Copo do Zé do Mate com mate gelado em frente a garrafas de destilados" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="quote grain" id="orcamento">
+  <div class="wrap">
+    <span class="sticker o" style="font-size:.9rem">Orçamento</span>
+    <h2 class="title" style="margin-top:14px">Monte o seu e mande pra gente</h2>
+    <p class="sub">Preencha ao lado, veja a estimativa na hora e envie pelo WhatsApp. A proposta com valores finais chega depois.</p>
+
+    <div class="q-grid">
+      <form class="panel" id="form" autocomplete="off" novalidate>
+        <div class="seg" role="group" aria-label="Tipo de pedido">
+          <button type="button" id="tab-evento" aria-pressed="true">Evento</button>
+          <button type="button" id="tab-bar" aria-pressed="false">Bar ou arena</button>
+        </div>
+
+        <div class="f">
+          <div><label for="nome">Seu nome</label><input type="text" id="nome" placeholder="Ex.: Mariana Souza"></div>
+          <div><label for="empresa">Empresa (opcional)</label><input type="text" id="empresa" placeholder="Ex.: Buffet Sol"></div>
+          <div><label for="tel">WhatsApp</label><input type="tel" id="tel" placeholder="(11) 90000-0000"></div>
+          <div><label for="email">E-mail</label><input type="email" id="email" placeholder="voce@email.com"></div>
+        </div>
+
+        <div id="blk-evento" class="f" style="margin-top:14px">
+          <div><label for="tipo">Tipo de evento</label>
+            <select id="tipo"><option>Casamento</option><option>Formatura</option><option>Festa</option><option>Evento corporativo</option><option>Show ou festival</option><option>Ativação de marca</option><option>Outro</option></select></div>
+          <div><label for="data">Data</label><input type="date" id="data"></div>
+          <div class="full"><label for="local">Local (cidade e bairro)</label><input type="text" id="local" placeholder="Ex.: Aclimação, São Paulo"></div>
+          <div><label for="pessoas">Convidados</label><input type="number" id="pessoas" min="10" step="10" value="100"></div>
+          <div><label for="horas">Duração (horas)</label><input type="number" id="horas" min="1" max="12" step="1" value="3"></div>
+          <div class="full"><span class="lbl">Formato</span>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="fmt" value="Stand premium"><span>Stand premium</span></label>
+              <label class="opt"><input type="checkbox" name="fmt" value="Stand básico" checked><span>Stand básico</span></label>
+              <label class="opt"><input type="checkbox" name="fmt" value="BOOM mochila"><span>BOOM mochila</span></label>
+              <label class="opt"><input type="checkbox" name="fmt" value="BOOM galões"><span>BOOM galões</span></label>
+            </div></div>
+        </div>
+
+        <div id="blk-bar" class="f hide" style="margin-top:14px">
+          <div class="full"><label for="casa">Nome do bar ou arena</label><input type="text" id="casa" placeholder="Ex.: Arena Aclimação"></div>
+          <div><label for="litros">Litros por entrega (de cada)</label><input type="number" id="litros" min="10" step="5" value="20"></div>
+          <div><label for="freq">Frequência</label><select id="freq"><option>Quinzenal</option><option>Semanal</option><option>Mensal</option><option>Só para um evento</option></select></div>
+        </div>
+
+        <div class="f" style="margin-top:14px">
+          <div class="full"><span class="lbl">Base</span>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="base" value="zero" checked><span>Zero açúcar</span></label>
+              <label class="opt"><input type="radio" name="base" value="com"><span>Com açúcar</span></label>
+            </div></div>
+          <div class="full"><span class="lbl">Suco</span>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="suco" value="Limão" checked><span>Limão</span></label>
+              <label class="opt"><input type="radio" name="suco" value="Maracujá"><span>Maracujá</span></label>
+              <label class="opt"><input type="radio" name="suco" value="Abacaxi"><span>Abacaxi</span></label>
+            </div></div>
+          <div class="full"><span class="lbl">Alcoólicos (opcional)</span>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="alc" value="Gin"><span>Gin</span></label>
+              <label class="opt"><input type="checkbox" name="alc" value="Vodka"><span>Vodka</span></label>
+              <label class="opt"><input type="checkbox" name="alc" value="Whiskey"><span>Whiskey</span></label>
+              <label class="opt"><input type="checkbox" name="alc" value="Tequila"><span>Tequila</span></label>
+              <label class="opt"><input type="checkbox" name="alc" value="Rum"><span>Rum</span></label>
+            </div></div>
+          <div class="full"><span class="lbl">Adicionais (opcional)</span>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="ext" value="Gelo"><span>Gelo</span></label>
+              <label class="opt"><input type="checkbox" name="ext" value="Hortelã"><span>Hortelã</span></label>
+              <label class="opt"><input type="checkbox" name="ext" value="Chantilly"><span>Chantilly</span></label>
+              <label class="opt"><input type="checkbox" name="ext" value="Uniforme praia"><span>Uniforme praia</span></label>
+              <label class="opt"><input type="checkbox" name="ext" value="Stand guarda-sol"><span>Stand guarda-sol</span></label>
+            </div></div>
+          <div class="full"><label for="obs">Observações</label><textarea id="obs" placeholder="Algo que a gente deva saber? Horário, acesso, tema..."></textarea></div>
+        </div>
+      </form>
+
+      <aside class="panel sum" aria-live="polite">
+        <h3>Resumo do pedido</h3>
+        <div class="big" id="big"></div>
+        <ul class="lines" id="lines"></ul>
+        <div class="est"><small>Bebidas, valor de referência</small><b id="est">R$ 0</b><small>Não inclui operação, stand e transporte. A proposta final confirma tudo.</small></div>
+        <div class="promo">Primeira compra com 15% de desconto na proposta.</div>
+        <div class="actions">
+          <button class="btn wa" id="btnWa" type="button">Enviar pelo WhatsApp</button>
+          <button class="btn o sm" id="btnCopy" type="button" style="box-shadow:none">Copiar resumo</button>
+          <button class="btn sm" id="btnSave" type="button" style="background:#fff;color:var(--violet);box-shadow:inset 0 0 0 2px var(--violet)">Salvar neste aparelho</button>
+        </div>
+        <p class="toast" id="toast" role="status"></p>
+      </aside>
+    </div>
+
+    <div class="hist" id="hist" hidden>
+      <h3 class="title">Orçamentos salvos neste aparelho</h3>
+      <ul id="histList"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2 class="title">Perguntas rápidas</h2>
+    <details><summary>Quanto de mate preciso por pessoa?</summary><p>Como regra prática, 100 pessoas consomem cerca de 20 L de chá mate e 20 L de suco em um evento de 3 horas. O simulador já calcula isso para você.</p></details>
+    <details><summary>Qual o pedido mínimo?</summary><p>10 L de chá e 10 L de suco.</p></details>
+    <details><summary>Tem versão sem álcool?</summary><p>Sim. O mate com suco é sem álcool, e gin, vodka, whiskey, tequila e rum entram como opcionais.</p></details>
+    <details><summary>Os copos são sustentáveis?</summary><p>Sim. Usamos materiais biodegradáveis na fabricação dos nossos copos.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.png" alt="Zé do Mate" width="150" height="64">
+    <p>Areia nos pés, mate na mão. Esse é o jogo certo.<br>Siga a gente: <a href="https://www.instagram.com/zedomate_" target="_blank" rel="noopener">@zedomate_</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Troque pelo número do WhatsApp da empresa, só dígitos com DDI e DDD. Ex.: "5511912345678"
+  var WHATSAPP = "";
+  var PRECO = {base:{zero:40,com:45}, suco:{"Limão":20,"Maracujá":22,"Abacaxi":25}, alc:{Gin:40,Vodka:40,Whiskey:120,Tequila:90,Rum:30}, ext:{Gelo:20,"Hortelã":20,Chantilly:40}};
+  var $ = function(id){return document.getElementById(id)};
+  var mode = "evento";
+  function vals(name){return Array.prototype.map.call(document.querySelectorAll('input[name="'+name+'"]:checked'),function(i){return i.value})}
+  function one(name){var e=document.querySelector('input[name="'+name+'"]:checked');return e?e.value:""}
+  function round5(n){return Math.max(10, Math.ceil(n/5)*5)}
+  function brl(n){return "R$ "+n.toLocaleString("pt-BR")}
+
+  function state(){
+    var pessoas = Math.max(0, parseInt($("pessoas").value,10) || 0);
+    var horas = Math.max(1, parseFloat($("horas").value) || 3);
+    var litros = mode==="evento" ? round5(pessoas*0.2*(horas/3)) : Math.max(10, parseInt($("litros").value,10) || 10);
+    var s = {mode:mode, nome:$("nome").value.trim(), empresa:$("empresa").value.trim(), tel:$("tel").value.trim(), email:$("email").value.trim(),
+      tipo:$("tipo").value, data:$("data").value, local:$("local").value.trim(), pessoas:pessoas, horas:horas, fmt:vals("fmt"),
+      casa:$("casa").value.trim(), freq:$("freq").value, litros:litros, base:one("base"), suco:one("suco"), alc:vals("alc"), ext:vals("ext"), obs:$("obs").value.trim()};
+    var garrafas = mode==="evento" ? Math.max(1,Math.ceil(pessoas/50)) : 1; // 1 garrafa a cada 50 pessoas, por tipo escolhido
+    var sacos = mode==="evento" ? Math.max(1,Math.ceil(pessoas/100)) : 1;
+    var t = litros*PRECO.base[s.base] + litros*PRECO.suco[s.suco];
+    s.alc.forEach(function(a){t += PRECO.alc[a]*garrafas});
+    s.ext.forEach(function(x){if(PRECO.ext[x]) t += PRECO.ext[x]*sacos});
+    s.est = t; s.garrafas = garrafas;
+    return s;
+  }
+  function fdate(d){if(!d)return "a definir";var p=d.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+  function lines(s){
+    var l=[];
+    if(s.mode==="evento"){
+      l.push(["Evento", s.tipo]); l.push(["Data", fdate(s.data)]);
+      if(s.local) l.push(["Local", s.local]);
+      l.push(["Convidados", s.pessoas+" pessoas"]); l.push(["Duração", s.horas+" h"]);
+      l.push(["Formato", s.fmt.length? s.fmt.join(", ") : "a definir"]);
+    } else {
+      l.push(["Cliente", s.casa || "a informar"]); l.push(["Frequência", s.freq]);
+    }
+    l.push(["Chá mate", s.base==="zero"?"zero açúcar":"com açúcar"]);
+    l.push(["Suco", s.suco]);
+    if(s.alc.length) l.push(["Alcoólicos", s.alc.join(", ")]);
+    if(s.ext.length) l.push(["Adicionais", s.ext.join(", ")]);
+    return l;
+  }
+  function render(){
+    var s=state();
+    $("big").innerHTML='<div><b>'+s.litros+' L</b><small>chá mate</small></div><div><b>'+s.litros+' L</b><small>suco de '+s.suco.toLowerCase()+'</small></div>';
+    var ul=$("lines");ul.innerHTML="";
+    lines(s).forEach(function(r){var li=document.createElement("li");var a=document.createElement("span");a.textContent=r[0];var b=document.createElement("span");b.textContent=r[1];li.appendChild(a);li.appendChild(b);ul.appendChild(li)});
+    $("est").textContent=brl(s.est);
+  }
+  function text(){
+    var s=state(), o=[];
+    o.push("*Pedido de orçamento: Zé do Mate*","");
+    o.push("Nome: "+(s.nome||"-")+(s.empresa?" ("+s.empresa+")":""));
+    if(s.tel)o.push("WhatsApp: "+s.tel); if(s.email)o.push("E-mail: "+s.email); o.push("");
+    lines(s).forEach(function(r){o.push(r[0]+": "+r[1])});
+    o.push("Estimativa: "+s.litros+" L de chá mate + "+s.litros+" L de suco");
+    o.push("Bebidas (valor de referência): "+brl(s.est));
+    if(s.obs){o.push("");o.push("Obs.: "+s.obs)}
+    return o.join("\n");
+  }
+  function toast(m){$("toast").textContent=m;clearTimeout(toast.t);toast.t=setTimeout(function(){$("toast").textContent=""},4000)}
+  function setMode(m){
+    mode=m;$("tab-evento").setAttribute("aria-pressed",m==="evento");$("tab-bar").setAttribute("aria-pressed",m==="bar");
+    $("blk-evento").classList.toggle("hide",m!=="evento");$("blk-bar").classList.toggle("hide",m!=="bar");render();
+  }
+  $("tab-evento").onclick=function(){setMode("evento")};
+  $("tab-bar").onclick=function(){setMode("bar")};
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pick=bar]"),function(a){a.addEventListener("click",function(){setMode("bar")})});
+  $("form").addEventListener("input",render);
+  $("form").addEventListener("change",render);
+  $("form").addEventListener("submit",function(e){e.preventDefault()});
+  function needName(){
+    var s=state();
+    if(!s.nome){toast("Conte seu nome para a gente saber com quem falar.");$("nome").focus();return false}
+    if(!s.tel&&!s.email){toast("Informe WhatsApp ou e-mail para a gente responder.");$("tel").focus();return false}
+    return true;
+  }
+  $("btnWa").onclick=function(){
+    if(!needName())return;
+    window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(text()),"_blank","noopener");
+    toast("Abrimos o WhatsApp. Confirme o envio por lá.");save(true);
+  };
+  $("btnCopy").onclick=function(){
+    var t=text();
+    var done=function(){toast("Resumo copiado. É só colar na conversa.")};
+    var fail=function(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done()}catch(e){toast("Não deu para copiar. Selecione o texto e copie manualmente.")}document.body.removeChild(ta)};
+    try{navigator.clipboard.writeText(t).then(done,fail)}catch(e){fail()}
+  };
+  var KEY="zedomate-orcamentos";
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
+  function store(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  function save(silent){
+    if(!silent&&!needName())return;
+    var a=load();a.unshift({id:Date.now(),s:state(),when:new Date().toLocaleString("pt-BR")});store(a.slice(0,15));
+    if(!silent)toast("Orçamento salvo neste aparelho.");renderHist();
+  }
+  $("btnSave").onclick=function(){save(false)};
+  function renderHist(){
+    var a=load(),box=$("hist"),ul=$("histList");box.hidden=!a.length;ul.innerHTML="";
+    a.forEach(function(it){
+      var li=document.createElement("li");
+      var who=it.s.mode==="evento"?(it.s.tipo+" · "+it.s.pessoas+" pessoas"):("Fornecimento · "+it.s.litros+" L");
+      var sp=document.createElement("span");sp.textContent=it.when+" · "+(it.s.nome||"sem nome")+" · "+who;
+      var b=document.createElement("button");b.type="button";b.textContent="Remover";
+      b.onclick=function(){store(load().filter(function(x){return x.id!==it.id}));renderHist()};
+      li.appendChild(sp);li.appendChild(b);ul.appendChild(li);
+    });
+  }
+  renderHist();render();
+})();
+</script>
+
+</body></html>
